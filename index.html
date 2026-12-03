@@ -269,7 +269,7 @@ nav button[aria-current="true"]{background:var(--acc);color:var(--accink)}
 <div class="marq" aria-hidden="true"><div class="mt" id="mt"></div></div>
 <nav id="nav"></nav>
 <div id="view"></div>
-<section class="panel player" id="playlist" hidden><div class="plcard"><a class="btn" href="https://open.spotify.com/playlist/1EAutPcOFK6kIwPRQS27RL" target="_blank" rel="noopener noreferrer">Play on Spotify</a><a class="btn" href="https://music.youtube.com/playlist?list=OLAK5uy_m9dH4UoBZrKnGuba1Hx6fJ6u2GUUDa-70&amp;si=CfQx7vpB-aEdMn5Z&amp;drli=1" target="_blank" rel="noopener noreferrer">Play on YouTube Music</a></div></section>
+<section class="panel player" id="playlist" hidden><div class="plcard"><a class="btn" id="spl" href="https://open.spotify.com/playlist/66SrTJmLcl88PCbchjAQY8?si=FsAflOdVTlCNIeM_DiT-aA" target="_blank" rel="noopener noreferrer">Play on Spotify</a><a class="btn" id="ytl" href="https://music.youtube.com/playlist?list=OLAK5uy_m9dH4UoBZrKnGuba1Hx6fJ6u2GUUDa-70&amp;si=CfQx7vpB-aEdMn5Z&amp;drli=1" target="_blank" rel="noopener noreferrer">Play on YouTube Music</a></div></section>
 <p class="mute" id="msg" role="status" aria-live="polite"></p>
 </main>
 <button id="infob" class="infob" type="button" aria-label="About this page" aria-expanded="false" aria-controls="infop">i</button><div id="infop" class="infop" role="dialog" aria-label="About this page" hidden></div>
@@ -773,6 +773,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ip.hidden){ip.hidd
   setTimeout(()=>fly(46,{dur:2.1,far:1.15}),1000);setTimeout(()=>fly(24,{x:0,y:0,dur:1.8,delay:.3}),1300);setTimeout(()=>fly(24,{x:innerWidth,y:innerHeight,dur:1.8,delay:.3}),1300);
   setTimeout(()=>intro.remove(),3300);
 })();
+(function(){const c=window.CC_CONFIG||{};[["spl","SPOTIFY_URL"],["ytl","YOUTUBE_MUSIC_URL"]].forEach(([i,k])=>{if(c[k]&&/^https:\/\//.test(c[k]))document.getElementById(i).href=c[k]})})();
 render();
 (async function(){
   try{if(window.claudeReady)await window.claudeReady}catch(e){}
