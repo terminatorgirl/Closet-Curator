@@ -6,7 +6,7 @@
   let resolveReady;
   window.claudeReady = new Promise(r => (resolveReady = r));
   const ok = C.SUPABASE_URL && C.SUPABASE_ANON_KEY && !/YOUR_/.test(C.SUPABASE_URL + C.SUPABASE_ANON_KEY) && window.supabase;
-  if (!ok) { resolveReady(); return; }
+  if (!ok) { window.ccStatus = !window.supabase ? "the Supabase library did not load (check your connection or ad blocker)" : "config.js is missing or still has placeholder values"; resolveReady(); return; }
 
   const sb = window.supabase.createClient(C.SUPABASE_URL, C.SUPABASE_ANON_KEY, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
